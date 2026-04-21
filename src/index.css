@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Anton&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Anton", sans-serif;
+
+  --color-glass-surface: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-accent-primary: #ff416c;
+  --color-accent-secondary: #ff4b2b;
+  --color-accent-green: #00ff7f;
+  --color-dark-bg: #0f0c29;
+}
+
+@layer base {
+  body {
+    @apply min-h-screen text-white font-sans;
+    background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+  }
+}
+
+.glass-panel {
+  @apply bg-glass-surface border border-glass-border backdrop-blur-[16px] rounded-[24px];
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+.btn-glass-primary {
+  @apply relative overflow-hidden text-white font-bold py-3 px-6 rounded-xl transition-all;
+  background: linear-gradient(to right, var(--color-accent-primary), var(--color-accent-secondary));
+}
+
+.btn-glass-primary:hover {
+  @apply brightness-110 scale-[1.02];
+}
+
+.nav-item-glass {
+  @apply p-3 border border-transparent rounded-xl bg-white/[0.03] transition-all cursor-pointer;
+}
+
+.nav-item-glass:hover {
+  @apply bg-white/[0.06] border-white/10;
+}
+
+.nav-item-glass.active {
+  @apply bg-white/[0.1] border-white/20 shadow-lg;
+}
+
+.stat-pill-glass {
+  @apply bg-accent-green/10 text-accent-green text-[11px] px-2 py-1 rounded-full inline-block;
+}
+
+.visualizer-bar-glass {
+  @apply w-1 bg-accent-secondary rounded-[2px];
+}
+
+.recording-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.marquee-text {
+  display: inline-block;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  @apply bg-white/20;
+}
+
+
